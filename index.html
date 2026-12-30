@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de excusas sarcásticas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1e293b;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      margin: 0;
+    }
+    .caja {
+      background-color: #334155;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+    }
+    button {
+      background-color: #10b981;
+      color: #0f172a;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="caja">
+    <h1>Generador de excusas sarcásticas</h1>
+    <p id="resultado">Presiona el botón para inventar una excusa.</p>
+    <button id="boton">Inventar excusa</button>
+  </div>
+
+  <script>
+    const culpables = [
+      "Mi alarma",
+      "El Wi-Fi de la casa",
+      "Windows 10",
+      "El perro"
+    ];
+
+    const acciones = [
+      "decidió tomarse un año sabático porque",
+      "me miró con cara de decepción porque",
+      "entró en huelga indefinida porque",
+      "reinició mi motivación porque"
+    ];
+
+    const remates = [
+      "obviamente madrugar va contra mis principios.",
+      "al parecer ser puntual ya pasó de moda.",
+      "el universo no manifesto lo suficiente como para poder hacerlo.",
+      "yo hice todo lo logicamente posible... hacer lo mismo que la gallina."
+    ];
+
+    function elegirAlAzar(lista) {
+      const indice = Math.floor(Math.random() * lista.length);
+      return lista[indice];
+    }
+
+    const resultado = document.getElementById("resultado");
+    const boton = document.getElementById("boton");
+
+    boton.addEventListener("click", () => {
+      const parte1 = elegirAlAzar(culpables);
+      const parte2 = elegirAlAzar(acciones);
+      const parte3 = elegirAlAzar(remates);
+      resultado.textContent = `${parte1} ${parte2} ${parte3}`;
+    });
+  </script>
+</body>
+</html>
